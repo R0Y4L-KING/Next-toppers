@@ -3,171 +3,197 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Next Toppers — Choose Your Portal</title>
-<meta name="description" content="Next Toppers portals — pick a portal to continue." />
-<meta name="theme-color" content="#0a0f1a" />
+<title>Next Toppers — Portals</title>
+<meta name="description" content="Next Toppers study portals — pick V1 or V2." />
+<meta name="theme-color" content="#06110f" />
+<link rel="icon" href="logo.png" type="image/png" />
+<link rel="apple-touch-icon" href="logo.png" />
 <style>
   :root {
-    --bg: #070b12;
-    --bg-2: #0d1522;
-    --card: rgba(255, 255, 255, .045);
-    --card-hi: rgba(255, 255, 255, .085);
-    --line: rgba(255, 255, 255, .10);
-    --txt: #eef3fb;
-    --dim: #93a4bd;
-    --radius: 20px;
+    --ink: #e9fbf4;
+    --dim: #7f9c93;
+    --green: #22d39a;
+    --green-2: #14b8a6;
+    --mint: #5ef2c0;
+    --line: rgba(126, 255, 214, .14);
   }
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100%; }
 
   body {
-    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
     background:
-      radial-gradient(1100px 620px at 12% -10%, #12233d 0%, transparent 60%),
-      radial-gradient(900px 560px at 92% 8%, #2a1440 0%, transparent 62%),
-      radial-gradient(800px 520px at 50% 118%, #0b2c33 0%, transparent 60%),
-      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
-    color: var(--txt);
-    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-      "Helvetica Neue", Arial, sans-serif;
+      radial-gradient(900px 600px at 50% -10%, rgba(34, 211, 154, .18), transparent 65%),
+      radial-gradient(700px 500px at 100% 100%, rgba(20, 184, 166, .12), transparent 60%),
+      linear-gradient(180deg, #06110f 0%, #081715 55%, #050d0c 100%);
     min-height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 26px 18px 34px;
+    display: grid;
+    place-items: center;
+    padding: 28px 18px 34px;
     overflow-x: hidden;
   }
 
-  /* floating glow */
-  .blob {
-    position: fixed; border-radius: 50%; filter: blur(90px);
-    opacity: .45; pointer-events: none; z-index: 0;
-    animation: float 14s ease-in-out infinite alternate;
-  }
-  .blob.a { width: 320px; height: 320px; background: #1f6feb; top: -90px; left: -80px; }
-  .blob.b { width: 280px; height: 280px; background: #a855f7; bottom: -80px; right: -70px; animation-delay: -5s; }
-  @keyframes float {
-    from { transform: translate3d(0,0,0) scale(1); }
-    to   { transform: translate3d(24px,-26px,0) scale(1.12); }
+  /* fine grid overlay */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(94, 242, 192, .045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94, 242, 192, .045) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
   }
 
-  /* splash */
+  /* ---------- splash ---------- */
   #splash {
-    position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
-    background: radial-gradient(700px 500px at 50% 40%, #101d31 0%, #070b12 70%);
-    transition: opacity .55s ease, visibility .55s ease;
+    position: fixed; inset: 0; z-index: 60; display: grid; place-items: center;
+    background: radial-gradient(600px 480px at 50% 45%, #0b211c 0%, #050d0c 72%);
+    transition: opacity .5s ease, visibility .5s ease;
   }
   #splash.hide { opacity: 0; visibility: hidden; }
 
-  .splash-inner {
-    display: flex; flex-direction: column; align-items: center; gap: 16px;
-    animation: pop .7s cubic-bezier(.2,.8,.25,1) both;
+  .sp {
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
   }
-  @keyframes pop {
-    from { opacity: 0; transform: translateY(14px) scale(.94); }
-    to   { opacity: 1; transform: none; }
+  .sp-logo-wrap {
+    position: relative; width: 150px; height: 150px; display: grid; place-items: center;
   }
+  .sp-logo-wrap::before {
+    content: ""; position: absolute; inset: -14px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(34,211,154,.35), transparent 68%);
+    animation: pulseGlow 1.6s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%,100% { transform: scale(.9); opacity: .55; }
+    50%     { transform: scale(1.12); opacity: 1; }
+  }
+  .sp-logo {
+    width: 118px; height: 118px; object-fit: contain;
+    filter: drop-shadow(0 0 26px rgba(34,211,154,.55));
+    animation: zoomIn .75s cubic-bezier(.2,.9,.2,1) both;
+  }
+  @keyframes zoomIn {
+    from { opacity: 0; transform: scale(.55) rotate(-12deg); }
+    to   { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  .sp-title {
+    font-size: 15px; font-weight: 800; letter-spacing: .34em; text-transform: uppercase;
+    color: #c9f7e6;
+  }
+  .sp-line {
+    width: 190px; height: 3px; border-radius: 99px; overflow: hidden;
+    background: rgba(126,255,214,.12);
+  }
+  .sp-line > i {
+    display: block; height: 100%; width: 45%; border-radius: 99px;
+    background: linear-gradient(90deg, var(--green), var(--mint));
+    animation: sweep 1.2s ease-in-out infinite;
+  }
+  @keyframes sweep { 0% { transform: translateX(-115%); } 100% { transform: translateX(320%); } }
 
-  .ring { position: relative; width: 132px; height: 132px; display: grid; place-items: center; }
-  .ring::before, .ring::after {
+  /* ---------- shell ---------- */
+  .shell { position: relative; z-index: 1; width: 100%; max-width: 520px; }
+
+  .hero { text-align: center; margin-bottom: 26px; }
+
+  .logo-wrap {
+    position: relative; width: 132px; height: 132px; margin: 0 auto 16px;
+    display: grid; place-items: center;
+  }
+  .logo-wrap::before {
     content: ""; position: absolute; inset: 0; border-radius: 50%;
-    border: 2px solid transparent;
+    background: radial-gradient(circle, rgba(34,211,154,.28), transparent 70%);
+    filter: blur(6px);
   }
-  .ring::before { border-top-color: #38e8ff; border-right-color: #38e8ff; animation: spin 1.15s linear infinite; }
-  .ring::after  { inset: 14px; border-bottom-color: #a855f7; border-left-color: #a855f7; animation: spin 1.7s linear infinite reverse; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .monogram {
-    width: 74px; height: 74px; border-radius: 22px; display: grid; place-items: center;
-    font-weight: 800; font-size: 30px; letter-spacing: -.5px; color: #04121a;
-    background: linear-gradient(135deg, #38e8ff, #7c5cff 55%, #ff5cae);
-    box-shadow: 0 12px 34px rgba(56,232,255,.28);
-    animation: breathe 2.2s ease-in-out infinite;
+  .logo {
+    width: 104px; height: 104px; object-fit: contain; position: relative;
+    filter: drop-shadow(0 10px 30px rgba(34,211,154,.35));
+    animation: floaty 5s ease-in-out infinite;
   }
-  @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-
-  .splash-name {
-    font-size: 19px; font-weight: 700; letter-spacing: .16em;
-    text-transform: uppercase; color: #dfeaf8;
-  }
-  .splash-sub {
-    font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; color: #6d8099;
-  }
-
-  .bar {
-    width: 168px; height: 4px; border-radius: 99px;
-    background: rgba(255,255,255,.09); overflow: hidden; margin-top: 4px;
-  }
-  .bar > i {
-    display: block; height: 100%; width: 40%; border-radius: 99px;
-    background: linear-gradient(90deg, #38e8ff, #a855f7);
-    animation: slide 1.25s ease-in-out infinite;
-  }
-  @keyframes slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(310%); } }
-
-  /* content */
-  .wrap { position: relative; z-index: 1; width: 100%; max-width: 560px; }
-  .head { text-align: center; margin-bottom: 22px; }
-
-  .brand {
-    width: 82px; height: 82px; margin: 0 auto 14px; border-radius: 24px;
-    display: grid; place-items: center; font-weight: 800; font-size: 32px;
-    letter-spacing: -1px; color: #04121a;
-    background: linear-gradient(135deg, #38e8ff, #7c5cff 55%, #ff5cae);
-    box-shadow: 0 16px 40px rgba(56,232,255,.22);
+  @keyframes floaty {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-7px); }
   }
 
   h1 {
-    margin: 0 0 6px; font-size: clamp(24px, 6vw, 30px);
+    font-size: clamp(25px, 7vw, 32px);
     font-weight: 800; letter-spacing: -.02em;
+    background: linear-gradient(92deg, #ffffff 0%, #9df7d8 60%, #35d6a4 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .sub { margin: 0; color: var(--dim); font-size: 14px; }
-
-  .portals { display: grid; gap: 12px; }
-
-  .portal {
-    display: flex; align-items: center; gap: 14px; padding: 15px 16px;
-    border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
-    color: inherit; text-decoration: none; position: relative; overflow: hidden;
-    transition: transform .18s ease, background .18s ease, border-color .18s ease;
-    opacity: 0; transform: translateY(14px);
-  }
-  .portal::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(220px 90px at 0% 50%, var(--glow, transparent), transparent 70%);
-    opacity: .85;
-  }
-  .portal:active { transform: scale(.985); }
-  .portal:hover { background: var(--card-hi); border-color: rgba(255,255,255,.2); }
-  .portal.in { animation: rise .5s cubic-bezier(.2,.8,.25,1) forwards; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-
-  .chip {
-    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 13px;
-    display: grid; place-items: center; font-size: 12px; font-weight: 800;
-    color: var(--tint, #fff);
-    background: rgba(255,255,255,.08);
-    background: color-mix(in srgb, var(--tint, #fff) 16%, transparent);
-    border: 1px solid color-mix(in srgb, var(--tint, #fff) 34%, transparent);
-    z-index: 1;
+  .tag {
+    margin-top: 8px; font-size: 13px; color: var(--dim); letter-spacing: .06em;
   }
 
-  .texts { display: flex; flex-direction: column; gap: 2px; min-width: 0; z-index: 1; }
-  .label { font-size: 15.5px; font-weight: 700; letter-spacing: -.01em; }
-  .meta { font-size: 12.5px; color: var(--dim); }
+  /* ---------- tiles ---------- */
+  .tiles {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
 
-  .chev { margin-left: auto; font-size: 24px; line-height: 1; color: var(--dim); z-index: 1; }
+  .tile {
+    position: relative; display: block; text-decoration: none; color: inherit;
+    padding: 22px 16px 18px; border-radius: 22px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
+    border: 1px solid var(--line);
+    opacity: 0; transform: translateY(18px) scale(.97);
+    transition: transform .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .tile.in { animation: tileIn .55s cubic-bezier(.2,.8,.25,1) forwards; }
+  @keyframes tileIn { to { opacity: 1; transform: none; } }
 
-  /* footer + heartbeat */
+  .tile::before {
+    content: ""; position: absolute; inset: -1px; border-radius: 22px; pointer-events: none;
+    background: linear-gradient(160deg, rgba(94,242,192,.55), transparent 45%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    padding: 1px; opacity: .55;
+  }
+  .tile::after {
+    content: ""; position: absolute; left: 50%; top: -40%; width: 150%; height: 90%;
+    transform: translateX(-50%); pointer-events: none;
+    background: radial-gradient(closest-side, var(--glow, rgba(34,211,154,.22)), transparent);
+    opacity: .8;
+  }
+  .tile:active { transform: scale(.975); }
+  .tile:hover { border-color: rgba(94,242,192,.4); background: rgba(255,255,255,.07); }
+
+  .num {
+    position: relative; z-index: 1;
+    font-size: 40px; font-weight: 900; line-height: 1;
+    letter-spacing: -.04em; color: #ffffff;
+    text-shadow: 0 0 26px rgba(34,211,154,.55);
+  }
+  .num small { font-size: 15px; font-weight: 800; letter-spacing: .12em; vertical-align: super; opacity: .55; }
+
+  .tile-label {
+    position: relative; z-index: 1;
+    margin-top: 10px; font-size: 14.5px; font-weight: 700; color: #dff8ef;
+  }
+  .tile-meta {
+    position: relative; z-index: 1;
+    margin-top: 3px; font-size: 11.5px; color: var(--dim); letter-spacing: .04em;
+  }
+
+  .go {
+    position: relative; z-index: 1;
+    margin-top: 16px; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    color: #06231b; background: linear-gradient(92deg, var(--green), var(--mint));
+    padding: 8px 14px; border-radius: 999px;
+  }
+
+  /* ---------- footer ---------- */
   .foot {
-    margin-top: 26px; text-align: center; font-size: 13px; color: #6d8099;
+    margin-top: 26px; text-align: center; font-size: 12.5px; color: #5f7f76;
     display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
   }
-  .foot b { color: #a9bcd6; font-weight: 600; }
+  .foot b { color: #8fd8bf; font-weight: 700; }
 
   .heart {
-    display: inline-block; font-size: 15px; transform-origin: center;
+    display: inline-block; transform-origin: center;
     animation: heartbeat 1.5s ease-in-out infinite;
   }
   @keyframes heartbeat {
@@ -179,7 +205,10 @@
     100% { transform: scale(1); }
   }
 
-  @media (min-width: 620px) { .portals { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 360px) {
+    .tiles { grid-template-columns: 1fr; }
+    .num { font-size: 34px; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -187,54 +216,49 @@
       animation-iteration-count: 1 !important;
       transition-duration: .001ms !important;
     }
-    .portal { opacity: 1; transform: none; }
+    .tile { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-  <div class="blob a"></div>
-  <div class="blob b"></div>
-
-  <!-- Splash -->
+  <!-- splash -->
   <div id="splash" role="status" aria-label="Loading">
-    <div class="splash-inner">
-      <div class="ring"><div class="monogram">NT</div></div>
-      <div class="splash-name">Next Toppers</div>
-      <div class="splash-sub">Choose your portal</div>
-      <div class="bar"><i></i></div>
+    <div class="sp">
+      <div class="sp-logo-wrap">
+        <img class="sp-logo" src="logo.png" alt="" />
+      </div>
+      <div class="sp-title">Next Toppers</div>
+      <div class="sp-line"><i></i></div>
     </div>
   </div>
 
-  <!-- Content -->
-  <main class="wrap">
-    <header class="head">
-      <div class="brand" aria-hidden="true">NT</div>
+  <main class="shell">
+    <header class="hero">
+      <div class="logo-wrap">
+        <img class="logo" src="logo.png" alt="Next Toppers logo" />
+      </div>
       <h1>Next Toppers</h1>
-      <p class="sub">Pick a portal to continue</p>
+      <p class="tag">Choose a portal to start studying</p>
     </header>
 
-    <nav class="portals">
-      <a class="portal" style="--tint:#38e8ff; --glow:rgba(56,232,255,.16)"
+    <section class="tiles">
+      <a class="tile" style="--glow: rgba(34,211,154,.26)"
          href="https://ntstudyhulk.vercel.app/" target="_blank" rel="noopener">
-        <span class="chip">V1</span>
-        <span class="texts">
-          <span class="label">Next Toppers V1</span>
-          <span class="meta">Study portal</span>
-        </span>
-        <span class="chev" aria-hidden="true">&rsaquo;</span>
+        <div class="num">V1</div>
+        <div class="tile-label">Study Hulk</div>
+        <div class="tile-meta">Batches &amp; notes</div>
+        <span class="go">Open &rsaquo;</span>
       </a>
 
-      <a class="portal" style="--tint:#a78bfa; --glow:rgba(167,139,250,.16)"
+      <a class="tile" style="--glow: rgba(20,184,166,.26)"
          href="https://spidytopper.vercel.app/" target="_blank" rel="noopener">
-        <span class="chip">V2</span>
-        <span class="texts">
-          <span class="label">Next Toppers V2</span>
-          <span class="meta">Spidy portal</span>
-        </span>
-        <span class="chev" aria-hidden="true">&rsaquo;</span>
+        <div class="num">V2</div>
+        <div class="tile-label">Spidy Topper</div>
+        <div class="tile-meta">Lectures &amp; tests</div>
+        <span class="go">Open &rsaquo;</span>
       </a>
-    </nav>
+    </section>
 
     <p class="foot">
       Share if you <span class="heart" aria-label="love">❤️</span> our work
@@ -244,41 +268,35 @@
 <script>
   (function () {
     var splash = document.getElementById('splash');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.portal'));
-
-    function revealCards() {
-      cards.forEach(function (el, i) {
-        setTimeout(function () { el.classList.add('in'); }, i * 70);
-      });
-    }
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
 
     var reduce = window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reduce) {
       splash.classList.add('hide');
-      cards.forEach(function (el) { el.classList.add('in'); });
+      tiles.forEach(function (el) { el.classList.add('in'); });
       return;
     }
 
-    var finished = false;
-    function done() {
-      if (finished) return;
-      finished = true;
+    var done = false;
+    function reveal() {
+      if (done) return;
+      done = true;
       splash.classList.add('hide');
-      revealCards();
+      tiles.forEach(function (el, i) {
+        setTimeout(function () { el.classList.add('in'); }, i * 110);
+      });
       setTimeout(function () {
         if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-      }, 700);
+      }, 650);
     }
 
-    var MIN_SHOW = 1500;
-    var started = Date.now();
+    var MIN = 1500, started = Date.now();
     window.addEventListener('load', function () {
-      var wait = Math.max(0, MIN_SHOW - (Date.now() - started));
-      setTimeout(done, wait);
+      setTimeout(reveal, Math.max(0, MIN - (Date.now() - started)));
     });
-    setTimeout(done, 4000);
+    setTimeout(reveal, 4000);
   })();
 </script>
 </body>
